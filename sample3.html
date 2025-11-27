@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>JOKES — Friends</title>
+
+  <style>
+/* Basic color variables */
+:root{
+  --bg:#f6f8fb;
+  --card:#fff;
+  --accent:#0b84ff;
+  --muted:#6b7280;
+}
+
+/* Reset */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+  background:var(--bg);
+  color:#07101a;
+}
+
+/* Header / navbar */
+header{
+  background:linear-gradient(#fff,#f1f5fb);
+  border-bottom:1px solid #e6eef8;
+  position:sticky;
+  top:0;
+}
+.topbar{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  padding:12px 16px;
+}
+h1{
+  margin:0;
+  color:var(--accent);
+  letter-spacing:1px;
+}
+nav{
+  margin-left:auto;
+  display:flex;
+  gap:8px;
+}
+.nav{
+  background:transparent;
+  border:0;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+.nav.active{
+  background:var(--accent);
+  color:#fff;
+}
+
+/* Main layout */
+main{
+  max-width:1100px;
+  margin:18px auto;
+  padding:0 16px;
+}
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:14px;
+  box-shadow:0 8px 30px rgba(2,6,23,0.06);
+}
+
+/* Gallery grid */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1fr 320px;
+  gap:16px;
+  margin-top:12px;
+}
+@media(max-width:880px){
+  .gallery-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* Main image area */
+.stage{
+  border-radius:10px;
+  overflow:hidden;
+  background:#ddd;
+  min-height:420px;
+  border:1px solid #e6eefb;
+}
+img.group{
+  display:block;
+  width:100%;
+  height:auto;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+/* Thumbnails */
+.thumbs{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.thumbs img{
+  width:100%;
+  height:80px;
+  object-fit:cover;
+  border-radius:8px;
+  cursor:pointer;
+  border:1px solid #e6eef8;
+}
+
+/* Buttons */
+.btn{
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid #e6eef8;
+  background:#fff;
+  cursor:pointer;
+}
+.small{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* Gauntlet button */
+#gauntletBtn{
+  position:fixed;
+  top:14px;
+  right:14px;
+  width:70px;
+  cursor:pointer;
+  z-index:9999;
+  transition:transform .2s;
+  filter:drop-shadow(0 0 10px rgba(255,215,0,0.8));
+}
+#gauntletBtn:hover{
+  transform:scale(1.08);
+}
+
+/* Dust animation */
+@keyframes dust{
+  0%{opacity:1;transform:translate(0,0) rotate(0);filter:blur(0)}
+  30%{opacity:.8;transform:translate(10px,-10px) rotate(15deg)}
+  60%{opacity:.4;transform:translate(-20px,20px) rotate(35deg);filter:blur(2px)}
+  100%{opacity:0;transform:translate(40px,-40px) rotate(55deg);filter:blur(4px)}
+}
+.snap-dust{
+  display:inline-block;
+  animation:dust 1.4s forwards ease-out;
+}
+
+footer{max-width:1100px;margin:18px auto;padding:12px 16px;color:var(--muted);font-size:13px}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="topbar">
+      <h1>JOKES</h1>
+      <nav>
+        <button class="nav active" data-target="home">Home</button>
+        <button class="nav" data-target="gallery">Gallery</button>
+        <button class="nav" data-target="about">About Us</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="card" data-view>
+      <h2>Welcome</h2>
+      <h4><p>Jokes is a group of five close friends who share a strong bond and enjoy spending time together. They are known for their fun-loving nature, sense of humor, and unwavering support for one another. Whether it's going on adventures, celebrating special occasions, or simply hanging out, jokes always find a way to make each moment memorable and filled with laughter.</p></h4>  
+      <h3><p>Unexpected Friendship Lifetime Memories...</p></h3>
+      <img src="group-photo.jpg" alt="Group photo" class="group" />
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="card" data-view hidden>
+      <h2>Gallery</h2>
+      <div class="gallery-grid">
+        <div>
+          <div id="stage" class="stage">
+            <img id="main" class="group" src="group-photo.jpg" alt="Group photo">
+          </div>
+        </div>
+
+        <aside class="card" style="padding:12px">
+          <h3>Photos</h3>
+          <div class="thumbs">
+            <img src="3.jpeg" data-src="3.jpeg"/>
+            <img src="1.jpeg" data-src="1.jpeg"/>
+            <img src="2.jpeg" data-src="2.jpeg"/>
+          </div>
+          <div style="margin-top:12px">
+            <button id="dl" class="btn">Download Photo</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="card" data-view hidden>
+      <h2>About Us</h2>
+      <p class="small">We laugh, meet, and make memories together.</p>
+
+      <div style="margin-top:8px">
+        <strong>Akshaya</strong><div class="small">Known as Lady Super Star</div><br>
+        <strong>Harshana</strong><div class="small">Chutti Kolandhai</div><br>
+        <strong>Rahul</strong><div class="small">T H A L A P T H Y</div><br>
+        <strong>Denzil</strong><div class="small">HE WILL RULE THE INDIAN CINEMA</div><br>
+        <strong>Shiva kumar</strong><div class="small">Always My Friends Favorite</div><br>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GAUNTLET BUTTON -->
+  <img id="gauntletBtn" src="pngwing.png" alt="snap">
+
+  <!-- Navigation & Gallery Script -->
+  <script>
+  const nav = document.querySelectorAll('.nav');
+  const views = document.querySelectorAll('[data-view]');
+  const mainImg = document.getElementById('main');
+  const dl = document.getElementById('dl');
+
+  /* Switch pages */
+  nav.forEach(btn => {
+    btn.addEventListener('click', () => {
+      nav.forEach(n => n.classList.remove('active'));
+      btn.classList.add('active');
+      views.forEach(v => v.hidden = (v.id !== btn.dataset.target));
+    });
+  });
+
+  /* Thumbnails → main image */
+  document.querySelectorAll('.thumbs img').forEach(t => {
+    t.addEventListener('click', () => {
+      mainImg.src = t.dataset.src || t.src;
+    });
+  });
+
+  /* Download button */
+  dl.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = mainImg.src;
+    a.download = 'group-photo.jpg';
+    a.click();
+  });
+  </script>
+
+  <!-- SNAP SCRIPT (Blank page after animation) -->
+  <script>
+  const gauntlet = document.getElementById('gauntletBtn');
+
+  function animateTextNodes(){
+    const selectorList = ['main *', 'header *', 'footer *'];
+    const elements = [];
+
+    selectorList.forEach(sel => {
+      elements.push(...document.querySelectorAll(sel));
+    });
+
+    elements.forEach(el => {
+      if(el.children.length === 0 && el.textContent.trim() !== ""){
+        const chars = el.textContent.split("");
+        el.textContent = "";
+        chars.forEach((c,i)=>{
+          const span=document.createElement("span");
+          span.textContent=c;
+          span.classList.add("snap-dust");
+          span.style.animationDelay=(i*15)+"ms";
+          el.appendChild(span);
+        });
+      }
+    });
+  }
+
+  gauntlet.addEventListener("click", ()=>{
+
+    gauntlet.style.pointerEvents="none"; // disable double click
+    animateTextNodes();
+
+    setTimeout(()=>{
+      document.body.style.transition="opacity 1.5s";
+      document.body.style.opacity="0";
+    },900);
+
+    setTimeout(()=>{
+      document.body.innerHTML="";
+      document.body.style.background="white"; // page blank black
+    },2500);
+
+  });
+  </script>
+<footer>Made by our JOKES.</footer>
+
+</body>
+</html>
